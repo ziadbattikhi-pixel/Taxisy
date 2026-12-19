@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "currency": "ل.س",
+  "rounding": 100,
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "فئة صغيرة",
+      "engine": "محرك حتى 1300 سي سي",
+      "opening": 50,
+      "perKm": 50,
+      "waitingPerMin": 10
+    },
+    {
+      "id": "cat-2",
+      "name": "فئة متوسطة",
+      "engine": "محرك من 1301 إلى 1800 سي سي",
+      "opening": 50,
+      "perKm": 60,
+      "waitingPerMin": 13
+    },
+    {
+      "id": "cat-3",
+      "name": "فئة كبيرة",
+      "engine": "محرك من 1801 إلى 2500 سي سي",
+      "opening": 50,
+      "perKm": 70,
+      "waitingPerMin": 15
+    },
+    {
+      "id": "cat-4",
+      "name": "فئة خاصة",
+      "engine": "محرك أكبر من 2500 سي سي",
+      "opening": 60,
+      "perKm": 80,
+      "waitingPerMin": 15
+    }
+  ],
+  "licenseKey": "BGmMvbO27GX13IwqTrrXarXs5uNnM1FLI9HqLH1ROffi-zf4kt5AfswxaKsRZAB4n8pvSfIZCcFg89J6IDY3xqg",
+  "subscription": {
+    "fee": 30,
+    "warnDays": 5,
+    "whatsapp": "963932377673",
+    "methods": [
+      {
+        "id": "sham",
+        "name": "شام كاش",
+        "account": "1793277228700646"
+      },
+      {
+        "id": "syriatel",
+        "name": "سيريتل كاش",
+        "account": "28136150"
+      },
+      {
+        "id": "mtn",
+        "name": "إم تي إن كاش",
+        "account": "8498150429324833"
+      }
+    ]
+  }
+}
