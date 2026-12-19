@@ -390,7 +390,7 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script>window.TAXISY_INLINE_CONFIG = {"version": 1, "updated": "2026-12-19", "currency": "ل.س", "rounding": 100, "categories": [{"id": "cat-1", "name": "فئة صغيرة", "engine": "محرك حتى 1300 سي سي", "opening": 50, "perKm": 50, "waitingPerMin": 10}, {"id": "cat-2", "name": "فئة متوسطة", "engine": "محرك من 1301 إلى 1800 سي سي", "opening": 50, "perKm": 60, "waitingPerMin": 13}, {"id": "cat-3", "name": "فئة كبيرة", "engine": "محرك من 1801 إلى 2500 سي سي", "opening": 50, "perKm": 70, "waitingPerMin": 15}, {"id": "cat-4", "name": "فئة خاصة", "engine": "محرك أكبر من 2500 سي سي", "opening": 60, "perKm": 80, "waitingPerMin": 15}], "licenseKey": "BGmMvbO27GX13IwqTrrXarXs5uNnM1FLI9HqLH1ROffi-zf4kt5AfswxaKsRZAB4n8pvSfIZCcFg89J6IDY3xqg", "subscription": {"fee": 30, "warnDays": 5, "whatsapp": "963932377673", "methods": [{"id": "sham", "name": "شام كاش", "account": "1793277228700646"}, {"id": "syriatel", "name": "سيريتل كاش", "account": "28136150"}, {"id": "mtn", "name": "إم تي إن كاش", "account": "8498150429324833"}]}};</script>
+<script>window.TAXISY_INLINE_CONFIG = {"version": 1, "updated": "2026-12-19", "currency": "ل.س", "rounding": 10, "categories": [{"id": "cat-1", "name": "فئة صغيرة", "engine": "محرك حتى 1300 سي سي", "opening": 50, "perKm": 50, "waitingPerMin": 10}, {"id": "cat-2", "name": "فئة متوسطة", "engine": "محرك من 1301 إلى 1800 سي سي", "opening": 50, "perKm": 60, "waitingPerMin": 13}, {"id": "cat-3", "name": "فئة كبيرة", "engine": "محرك من 1801 إلى 2500 سي سي", "opening": 50, "perKm": 70, "waitingPerMin": 15}, {"id": "cat-4", "name": "فئة خاصة", "engine": "محرك أكبر من 2500 سي سي", "opening": 60, "perKm": 80, "waitingPerMin": 15}], "licenseKey": "BGmMvbO27GX13IwqTrrXarXs5uNnM1FLI9HqLH1ROffi-zf4kt5AfswxaKsRZAB4n8pvSfIZCcFg89J6IDY3xqg", "subscription": {"fee": 30, "warnDays": 5, "whatsapp": "963932377673", "methods": [{"id": "sham", "name": "شام كاش", "account": "1793277228700646"}, {"id": "syriatel", "name": "سيريتل كاش", "account": "28136150"}, {"id": "mtn", "name": "إم تي إن كاش", "account": "8498150429324833"}]}};</script>
 <script>
 /* Taxisy - منطق العداد (دوال صرفة قابلة للاختبار) */
 (function (root, factory) {
@@ -1221,7 +1221,10 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
     add('الفتحة', '', money(f.opening));
     add('المسافة', f.km.toFixed(2) + ' km × ' + rate(r.perKm), money(f.distanceCharge));
     add('زمن التوقف', dur(e.waitingMs) + ' × ' + rate(r.waitingPerMin) + ' / min', money(f.waitingCharge));
-    if (f.roundingAdj >= 0.5) add('تقريب', '', money(f.roundingAdj));
+    if (f.roundingAdj >= 0.5) {
+      add('المجموع قبل التقريب', '', money(f.raw));
+      add('تقريب للأعلى إلى ' + rate(r.rounding), '', '+' + money(f.roundingAdj));
+    }
     $('sumMeta').textContent = e.categoryName + ' | ' + dateStr(e.startedAt);
     show('summary');
   }
