@@ -206,6 +206,23 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
 .msg.ok { background: var(--ok); color: #fff; }
 .msg.err { background: var(--danger); color: #fff; }
 
+/* العلم السوري في الرأس: يتموّج برفق */
+.brand { position: relative; }
+.brand-text { flex: 1; min-width: 0; }
+.flag {
+  flex: none; width: 64px; height: auto; margin-inline-start: auto;
+  border: 2px solid var(--ink); border-radius: 6px; box-shadow: 3px 3px 0 var(--ink);
+  transform-origin: left center;
+  animation: flag-wave 3.2s ease-in-out infinite;
+}
+@keyframes flag-wave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  25% { transform: skewY(-2deg) scaleX(0.985); }
+  50% { transform: skewY(0deg) scaleX(1.01); }
+  75% { transform: skewY(2deg) scaleX(0.99); }
+}
+@media (prefers-reduced-motion: reduce) { .flag { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -214,10 +231,18 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
 <div class="app">
   <header class="brand">
     <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAQAElEQVR4AexdaZAV1RU+t2cGWWZ5oyZiytKYMqBWRXANAiouCLhCNCkSRSr+iGAUNZKUIiCIWqgoCJbwIxo0LiBKhGgKWQRlwGUQsVTioEEroqDGWdmGmXmd77x5g8PM6zdv6e3ePlP3zO3X3ffcc75zvntvd7/pscjnH/ttOsZeT5fZG2i8XUH3QRbi8yrU/4bUJ2Q9bU3u42P3Js7lNmjrs7nSneEIeE4A2yYLCXw2EpuTfQs105ek6J9k0+PAdhJkLD5fhPpESElCFJ2U3MfH7kqcy23QFnq2gBz3oh7AunG+FEEgZwQ8IwCS/iok6VNUQbuQwBthISd7P9T5ln4gx11Q8hbr5j7sjTSS5EcQyAEBVwmAEVkhIX+DEboKSf8i7LkOyfoj1N4URaz7OorTP7hPyK/ZBm86E60mIuAaATAKn0cb6D2AtBhJ3we1v0VRH/T7Amx4F7Zc6G/n0puuCORNACx1+mPUX4tReB1AOBUSdDkDtqzGbLAKcrqzMXJEECDKmQC81ECCTcNSZzOAHAIJV1F0EWaESpBzKtsaLuPEmrAgkBMBkFQlVEHLkWB3wxEFCWth26azrQmbw2ql2BUYAlkTAKN+H1hbieS/DLUeRRHbWgnbj9XDYLHSLwSyIgBG0fOR+JUwri9Et9IXtm9O+KCb5WKvZwhkTACMnrdjvb8KlpRCdC1HsA8gwW26OuCK3aLkIAIZEQB3ei7G6PkgpOBgS103FLEPs0Do4SQ/kUegSwLYb9PPMWouAVJdnotzdCnsyyKQgK9ndLFZ7PQAAU4ER7VYKpRQE72CE3Re9sD8FEVRGWa05SC4eb6lcFd2pUbAkQD2Wiokm5YgSUweJftSMy2ybXiZGh/ZazgCjgSgInoMaTHMcP/ZvRG0kWbzhoj5CHT0MCUBsDbmJ7s3dDzZ2M823ZL02VgXxbHUCKQkAEb+GalPN3rvNKO9E+dSItCJAHbrd+sHpzzb5J2KzsMsILdGTY5xCt86EYDidE+K86KxS9HMaDgqXrYhcAgB8MBrNA78AhLV0i+JQVT9j5zfBwmAW4EWRv/7zUUgQ8/idF8CiwxPl9P0RuAgAWgD/QEXv8fr7Y4L1iv6GW2k61zQJCo0QOAHAhDxrU+SHyBgk1wMA4YolAQB7E1UBGdHQKQwAkIARiESkiAA7SP+I3L5TkxbyBWV2RU0oO2j1OYi0EoAi2TK7xhjm8x51xDJjxMCrQSQKb8zPoqEAGT+j4Unv/xKwr7mu5q1h32T2GTdUBrog4BFNsla1ylego0TMsbstyhOvY3xxm1HBBu3EQ2dPossIYBjVAQbR2h0OdCVnRaWQDIDOKFky+DgBI0p+4UA6SIpBEiHjhHHLFIyyjlGUrBxhMaUAzIDpIukCzNAr169esdisSFlZWXjUM+AzIMshLwEWZkU3uZ9fGwGzr0B+89D26PSmSfH8kfAyl+FaGhDoKSkpA8SdwxkXnl5eQWkrlu3bjuVUmsty5qPejLkJshYyK8gQ5PC27yPj03GuQuwfx3a7oKuaujZiJrJMYb7aOtP6vwRsLAE2pW/mjBqcMEmRY7YlJaWHo7EvBSJeQ/qFairCwsLq5C4T0NuQu+DIKWQvAp0lUPB2aiZHE9zH+jr+2Sf01FfyrbgHCk5IMBLIMcg56DPrCZ2agIUFxefjFF6km3bTyIxp8DpYag5UbHpfUFfh6MX7nMqbHiioKDgTrYJ+6RkiYDMAOkA6zADYG0+FKPv6qKioo+RhLdDfpyuuR/HYANfJ0xkm2DbKth4gR/9mtKHECBdJFsJoJBUVyO5KjHqr0TCXZiuSZDHYNtFsHENbH0XMgq2WBApaRCwKJ56mk/TJjKHnl9VVIREeh9JtQTJdYYujsPWMyFLYXslLprP1sXuIOzkr0LINUAH5L+rVTTu4Z5045xe45FI/TocDv/HpIWw/TRcH2wAERbilmrv5G6p2iFg4S7Q2+0+R3qzuZnosaWH0Rk3lNEL6w4jJBD/jzGtMWEfIGNxS7UqFovdCmcKIVKSCFhqIH2C7SpIpMuO7xQN/0sJTf1bT2rYq33ep4plKYgwGyTYgNmAL5xTnRO5fVbCY0UrEnVEf234sJDOnVBKmz81f3AECc7CbLAFRDg3ouE+xO1WAsSjS4BnVnWjKycXU+3uVigOQcfcD73h2uuxWOz3qCNdWqPeg9aQTXVRQ2Lmc91pwtxeFI8bueRJG07MBAWQJ0GCqWlP1OxgtuYmCKDOoCaK0DKopYXo5kd70oPP98gWL+POBwmmgwRPwLFELqCOVPnBaUUvUwR+9jYSjZ5RTM+uPiwC3mbmIkhwfXl5Of8vuG6ZtTDnrB8IMJBewDLoc3Nc6+xJPE50/QO9aM17/CK8zscjvmcEZoIlwCBS68GDBFAKz4QtmgQAjC0T5/eklZWRG+QyjqdS6gqQYF7GDQw48SAB2Bc1iBahroAYV/iCd+EKWfZ0FViQ4I8gQWT+XdQhBEiAY9OURK3dL2eDV7xbJBe8zvB0OgIS3A0SXNHpgIE7OhFAnUPrcC3wGhnyU/WlReMe6WmIN7668RRIcJyvPQbQWScCJGywaGKi1vwX3/EZe38x1e9J7abm7nlqPmaBGDrgi2Kj7xWnzAxcC3yEWeABAKB1mfh4T9q2o0BrH4I0HiQ4E7PA/CBt8LrvlARIdDqY7iSiVyFaltWbCmnR65ld9M6742j67JU+VL3+ZJflJOhjyVUvt2XJtX3qduwr+5xJYEGCsaWlpca+Pt+RAEphDiik3wGkTyBalcYmokl/zWzdf+Eve9E1l5bT4WVefREun9vqGbbNMjrsK/vMvmfStKCgYDbOM/L+sSMB4DCpAVSPeiSooNX3hGYv6U6ffZXZ0ueSwSVw0aviRgK7oSO1f1n4fmIsFjPyGVFaAjBsajBVkUrMBHiOynvCLZ/usGgOCJCpld9WN2d6qnHnZen7HT169DjGNBC6JAA7DBL8C7PAXbwddpn5XA860OzdqBl2/72yTyl1WPfu3Wd5pT8ovRkRgI3D84GZqK+E8LIIVfjK9q8tWr5BvufjVWRs274KF8QneKU/CL0ZE4CNw0ywHPVZkC8goSuzFnenlgh+t9+vQGAWKLQsa7Jf/WXST77nZEUA7gwkqCKLTseSaDV/Dovw6L9knZE3KsICcZsd15g0C2RNAEZBDaRqGkzDsL0AEooio78/YeBZALdFJ/rTm/e95EQANkspimM2GI/ZYAg+B/pqlT37CWt/Gf0RB78KPx8q9qszL/vJmQBtRmE2eANEOBu3Skdi30cQ38uyim60t1Hu/PgIfAmeC1ztY3+edZU3AdosU4NoGQ2ifqTot2TTp237/aiXrpfR3w+c2/ehlBrd/rOu264RgAFQvCwaRItwy7QPPl8FeQZSDfGgJFRW//db9eLazYXRfZqVgMH/X7glekFxcXHgb8fO13NXCdDeGCyLlkLG0CBikPglTLMwM2xrf05O2zZtg56HMdOcx7r7XV/2qk3Kqy/y5GRiFBoppYoKCwsv0d1XzwjQBoxS1AIirIf8GTNDX2qiEiTvqbh4HoVzbsP2o6iXQT5AYtclhOgDfF5GivjYbYlzFZ3KbVkHZCKWXG+ybpw3BCIlGAS0x95zAnSMizqfdiN5t+Di+WWQYg62b0U9EtIfiR1LyGDqj88jk8fmJM4dRFu4LXX4UUqd32GXfPQPASGAf1h37gl3Ivpj77GQnMumrftybqt7w3x9V0odV1JScqLOOPg+A7gMVt4j0Jp39tCzr9ZQdZ1G19F5gsi+ss/se56qCA/FtP5jGd0JwDNAvjGkm2fupBMu20aHn7PVVcnbsKQCt+1iX9nnpPp8K1dikK8RubbXmgCYgrWefnMNWsja/TRk9mRljtYEgKdCAIAQcNE6BtoSABfA/NqOsoCDH/nuMQsflYyFllhoS4B4PK71yKNltjgb7dsyyNmE3I5oSwDLsnrn5rK08gABIYAHoKZViRmge9oT5KBvCOgcC21nAKw9+RrAtyBLR84I6BwLbQmAJZAQwDknfT0CAmg7G2tLANu2tQXd1+z0oTMhgA8gEx3aCUDff+ge+SQIZI+AtjMALrxqs3dXWniBgM6x0JYAMgN4kcq56cRyVNvBSFsCYNSRJVBu+ep6K9yQ0DYW2hIAUdR21IHtRhWdByNtCYBpN5SvZ/Qks0OuVOdYaEuAhoaGbQC+JeS5Ybx5iEEcsajS1VFtCQDA47gQ/gy1lAARQAz4HVB2gCbk1bXOBCCMPp/k5b00zhsB3WOgNQEQvS0QKcEioHUMdCfAumBjL70DAU9jAP2eFq0JUFtb+xbQ0fYeNGzXvexPxkBbP7QmAFBvxBr0HdRSAkAgiX1jAF271qXuBCDchQj0fxO4Fgk9FWm9/GHItScARqEV7IiI/wjgCbD22GtPAKxB14EE8jzA5/wH5tvr6+u1n31DTIDMI4pl0EuZny1nuoEAMF/ihp6gdRhBAIxGi4IGMmr9m4K5EQTAMmgLAsL/UyBqeRiIv4w1Yx5I5y53agQBkpjMSdZSeY+AMVgbQwCMSH9H3L+GSPEWgZ1JrL3txSftxhAAeLVgan4Itf4lxB4A4wdhnjFfQzeJAISRaQECVIMASfEGAR79F3ijOhitRhEAEPL3gu5BLcUDBDC48OjPGHugPRiVphGAZ4G5gHIrRIq7CFRhhmVs3dUasDbjCAA88YQ+fgtqKS4igNF/HNTFIUYVEwlAdXV1qxGlxRAp7iCwGKO/L198c8fczLUYSQB2/8CBAzwL7OLtoGTTx3vz7toNHfkYgZH/m6ampgn56AhzW2MJsGfPnm+wFroWAQxs2n7oqf9RPgnMbVlHUAmUxG707t27vw3KBq/7NZYADByWQmuUUoE9G1j11m66eNwXOf/rVW7LOtiXgGSGqUufNjyNJgA7WVNTMwW1/NUYQMimYPSvRPJPz6aNjucaTwAEpamxsXEUAvofbEvJAAFgtR3XUFfiVG3f9wPbMyohIkBG9uZ00t69e3ciqBdDvs9JQbQafQ2cLmLMouB2JAjAgcT1wHZcFI/AdgNESmoEGnDHZyiw+jz1YfP2RoYAHLr6+vpKjG48tRv1OJ99c0H2A5vLcccnUk/RI0UAThJc2K1FoEdA5PXqDEir1AGPYcDmjdaP0fkdOQJwaBHodc3Nzedg+0tI1MsOLHsGApM3owhEJAnAgcZU/9H+/fsHYuQL/o0SbFAw8jEwGAAsIrXsaQ91ZAnAIOzbt28H6jNBgpdRR6qwz5DBwOCrSDnewdlIE4CxwNTPhZ8T/AkJ0cT7TBb2EXI7nB4Fifx1UOQJ0JbsSIbZSIwBEGMfmLFvkAHw9ZE2v6NeCwHaZQDuf29GcpyCJLkXovVLX9u5xf9IpBHPQO5j39jH9seivi0E6JwBe5EoU0CAkyGvdD6s3Z4V8OMkJP5kWJ7/97OhxM0StC4hgEMEkDDbQYTLak1vqgAAA7RJREFUcbt0ME6pgOhWKtj2mpqaEfAlMk92sw2SEKALxBoaGjYgifiZActrXZwehsMrYcQ5bDPbjm0paRAQAqQBp/0hJFQFZDjW0mdifxiJsJJtg43DIDrOWIDV/yIEyBJzLCc2IcGGt7S0HIGmN2N9/T7qQAr65nei3sK2wKZhbFsghmjcqRAgx+DV19dXI+kew3XCaUjE/pAJkGcg/H9zc9SavhnrhjwL4b/RPQV9nwqZy7akbylHnRAIkABOJum3H0n4AWQeZAykDzyIYVQejkTlP8yfj3ot9u2EZFp2oQ2/hYHfdHcrljZD0TDGuiHXQuaBfB9in5Q8ERAC5AlgquZIzjqMyq8hUedi+0bUF6D+CUThzsyRSO7j0e4UbA9i4W3eh+0j+RzI0WhzPurxqB/F0mY1tutwnhSXERACuAxoV+pwZ+Z7JPUXSOgPsb2Rhbd5H7blL9a6AtDl40IAlwEVdXohIATQK15ircsICAFcBjQjdXJSaBAQAoQmFGJIEAgIAYJAXfoMDQJCgNCEQgwJAoHIECAWiw2JxWLTYg6SDny0iVTbdFiYdiwyBEDghiil7nYSHE9XotY2HRZ5HQtb4ygRIGzYiz0hQEAIEIIgiAnBISAECA576TkECAgBQhAEMSE4BIQAwWEvPYcAAR8JEAJvxQRBoAMCkSFAbW3ttJqaGuUk5eXltpMwZk7teL9TO96vY1s895jGdkdBIkOAKARTfMweASFA9phJC4MQEAIYFExxJXsEhADZY5Z9C2kRWgSEAKENjRjmBwJCAD9Qlj5Ci4AQIBka27anOwlO4Xf0oEpdnNrxfrQwri18MqYIAZKh5OcEaSRtEqdpNw3HjGubhMyISghgRBjD60TYLRMChD1CYp+nCAgBPIVXlIcdASFA2CMk9nmKgBDAU3hFedgREAKEPUJin6cIeEgAT+0W5YKAKwgIAVyBUZToioAQQNfIid2uICAEcAVGUaIrAkIAXSMndruCgBDAFRg7KJGP2iAgBNAmVGKoFwgIAbxAVXRqg4AQQJtQiaFeICAE8AJV0akNAkIAbUKlh6G6WSkE0C1iYq+rCAgBXIVTlOmGgBBAt4iJva4iIARwFU5RphsCQgDdIib2uoqAiwRw1S5RJgj4goAQwBeYpZOwIiAECGtkxC5fEBAC+AKzdBJWBIQAYY2M2OULAkIAN2AWHdoiIATQNnRiuBsICAHcQFF0aIuAEEDb0InhbiAgBHADRdGhLQJCAG1DFw7Ddbfi/wAAAP//Yv0rcgAAAAZJREFUAwBLC9bqYZ8yTAAAAABJRU5ErkJggg==" alt="" width="56" height="56">
-    <div>
+    <div class="brand-text">
       <h1>Taxisy</h1>
       <p>عداد التكسي</p>
     </div>
+    <svg class="flag" viewBox="0 0 90 60" width="90" height="60" role="img" aria-label="علم سوريا">
+  <g class="flag-cloth">
+    <rect width="90" height="20" fill="#007A3D"/>
+    <rect y="20" width="90" height="20" fill="#FFFFFF"/>
+    <rect y="40" width="90" height="20" fill="#111111"/>
+    <polygon points="30.0,24.0 31.4,28.1 35.7,28.1 32.2,30.7 33.5,34.9 30.0,32.3 26.5,34.9 27.8,30.7 24.3,28.1 28.6,28.1" fill="#CE1126"/><polygon points="45.0,24.0 46.4,28.1 50.7,28.1 47.2,30.7 48.5,34.9 45.0,32.3 41.5,34.9 42.8,30.7 39.3,28.1 43.6,28.1" fill="#CE1126"/><polygon points="60.0,24.0 61.4,28.1 65.7,28.1 62.2,30.7 63.5,34.9 60.0,32.3 56.5,34.9 57.8,30.7 54.3,28.1 58.6,28.1" fill="#CE1126"/>
+  </g>
+</svg>
   </header>
 
   <div id="demoBanner" class="banner" hidden>وضع تجريبي: حركة افتراضية</div>
@@ -315,6 +340,8 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
     </div>
 
     <p id="gpsStatus" class="gps" role="status"></p>
+    <p id="netStatus" class="gps bad" role="status" hidden></p>
+    <p class="hint">العداد مستمر بالعمل، ويكمل من حيث توقف إن أُغلق التطبيق وفُتح مجدداً.</p>
 
     <div id="gpsDenied" class="card alert" hidden>
       <p>لا يمكن قياس المسافة بدون إذن الموقع. اسمح للتطبيق بالوصول إلى الموقع (GPS) من إعدادات الهاتف ثم أعد المحاولة.</p>
@@ -494,6 +521,30 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
     return true;
   }
 
+  /* أول قراءة بعد استئناف رحلة مغلقة: إن تحركت السيارة نضيف المسافة المستقيمة، وإن لم تتحرك نحتسب الوقت توقفاً.
+     التقريب بخط مستقيم أقل من الطريق الفعلي، فلا يُبالغ في الأجرة. الحد الأقصى للسرعة المقبولة 150 كم/س. */
+  function resumeFix(trip, fix) {
+    if (!fix || !isNum(fix.lat) || !isNum(fix.lon) || !isNum(fix.t)) return false;
+    var prev = trip.last;
+    trip.lastFixAt = fix.t;
+    trip.accuracy = isNum(fix.accuracy) ? fix.accuracy : null;
+    if (!prev || !isNum(prev.t) || fix.t <= prev.t) { trip.last = { lat: fix.lat, lon: fix.lon, t: fix.t }; return false; }
+    var hours = (fix.t - prev.t) / 3600000;
+    var d = haversine(prev.lat, prev.lon, fix.lat, fix.lon);
+    var added = 0;
+    var gapMs = fix.t - prev.t;
+    var noise = Math.max(30, (trip.accuracy || 10) * 2);   /* هامش خطأ GPS */
+    if (d <= noise) {
+      /* السيارة لم تتحرك: نحتسب الوقت توقفاً فقط، دون كيلومترات */
+      trip.waitingMs += gapMs;
+    } else if (d <= hours * 150000 && (trip.accuracy === null || trip.accuracy <= 200)) {
+      trip.distanceM += d; added = d;
+    }
+    trip.last = { lat: fix.lat, lon: fix.lon, t: fix.t };
+    trip.moving = false; trip.speedKmh = 0;
+    return added;
+  }
+
   /* يُستدعى كل نصف ثانية: يوزّع الزمن بين الحركة والتوقف */
   function tick(trip, now) {
     var dt = now - trip.lastTickAt;
@@ -530,6 +581,7 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
     validateConfig: validateConfig,
     newTrip: newTrip,
     applyFix: applyFix,
+    resumeFix: resumeFix,
     tick: tick,
     computeFare: computeFare
   };
@@ -1034,7 +1086,14 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
     $('gpsDenied').hidden = true;
     state.stopWatch = startWatch(function (fix) {
       if (!state.trip) return;
-      Meter.applyFix(state.trip, fix);
+      if (state.trip.resumePending) {
+        state.trip.resumePending = false;
+        var add = Meter.resumeFix(state.trip, fix);
+        if (add > 0) toast('تم استئناف الرحلة، والعداد مستمر بالعمل');
+        lsSet(LS.active, state.trip);
+      } else {
+        Meter.applyFix(state.trip, fix);
+      }
       state.gps = 'ok';
       $('gpsDenied').hidden = true;
       renderTrip();
@@ -1080,9 +1139,19 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
     renderTrip();
   }
 
+  function renderNet() {
+    var n = $('netStatus');
+    if (!n) return;
+    n.hidden = navigator.onLine !== false;
+    n.textContent = 'لا يوجد إنترنت، والعداد يعمل بدونه';
+  }
+  window.addEventListener('online', renderNet);
+  window.addEventListener('offline', renderNet);
+
   function renderTrip() {
     var t = state.trip;
     if (!t) return;
+    renderNet();
     var f = Meter.computeFare(t);
     $('fare').textContent = money(f.total);
     $('fareCur').textContent = t.currency;
@@ -1251,7 +1320,7 @@ h3 { font-size: 20px; margin: 0 0 10px; font-weight: 800; }
       // استئناف رحلة جارية: لا نحتسب الزمن الذي كان التطبيق مغلقاً فيه
       state.trip = active;
       state.trip.lastTickAt = Date.now();
-      state.trip.last = null;
+      state.trip.resumePending = true;
       state.trip.moving = false;
       try { history.pushState({ trip: 1 }, ''); } catch (e) { }
       show('trip');
